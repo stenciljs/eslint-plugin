@@ -173,7 +173,8 @@ This rule catches Stencil Render returning array instead of Host tag.
 
 - [`stencil/required-jsdoc`](./docs/required-jsdoc.md)
 
-This rule catches Stencil Props, Methods and Events to define jsdoc.
+This rule catches Stencil Props, Methods and Events without jsdoc, or with tags that repeat the code
+(`@type`, `@memberof`, and `@default` on a Prop with an initializer).
 
 - [`stencil/required-prefix`](./docs/required-prefix.md)
 
