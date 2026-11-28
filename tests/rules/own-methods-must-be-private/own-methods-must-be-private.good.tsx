@@ -12,6 +12,24 @@ export class SampleTag {
     return 'ok';
   };
 
+  // ES private identifiers (#) are already private; see #125
+  #privateMethod() {
+    return 'ok';
+  }
+
+  async #privateAsyncMethod() {
+    return 'ok';
+  }
+
+  static #privateStaticMethod() {
+    return 'ok';
+  }
+
+  @OwnDecorator()
+  #privateDecoratedMethod() {
+    return 'ok';
+  }
+
   render() {
     return (<div>test</div>);
   }
