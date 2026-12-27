@@ -139,6 +139,11 @@ This rule catches Stencil Element decorator have the correct type.
 
 This rule catches Stencil method hostData.
 
+- [`stencil/jsx-no-bind`](./docs/jsx-no-bind.md)
+
+This rule catches JSX attributes that get a new function on every render (arrow functions, function
+expressions and `.bind()`). It replaces `react/jsx-no-bind`, so `eslint-plugin-react` is no longer needed.
+
 - [`stencil/methods-must-be-public`](./docs/methods-must-be-public.md)
 
 This rule catches Stencil Methods marked as private or protected.
@@ -213,6 +218,7 @@ This rule catches Stencil Prop marked as mutable but not changing value in code.
   ],
   "stencil/element-type": "error",
   "stencil/host-data-deprecated": "error",
+  "stencil/jsx-no-bind": "warn",
   "stencil/methods-must-be-public": "error",
   "stencil/no-unused-watch": "error",
   "stencil/own-methods-must-be-private": "error",

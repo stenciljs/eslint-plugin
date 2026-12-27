@@ -1,7 +1,6 @@
 import type { Linter } from "eslint";
 
 export default {
-  plugins: ["react"],
   extends: ["plugin:stencil/base"],
   rules: {
     "stencil/strict-boolean-conditions": 1,
@@ -26,11 +25,6 @@ export default {
     "stencil/dependency-suggestions": 1,
     "stencil/required-jsdoc": 1,
     "stencil/enforce-slot-jsdoc": 1,
-    "react/jsx-no-bind": [
-      1,
-      {
-        ignoreRefs: true,
-      },
-    ],
+    "stencil/jsx-no-bind": 1,
   },
 } satisfies Linter.BaseConfig;

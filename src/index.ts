@@ -17,7 +17,7 @@ const FLAT_FILES = ["**/*.ts", "**/*.tsx"];
 
 let flat: Record<string, Linter.Config> | undefined;
 
-// `eslint-plugin-react` and `@typescript-eslint/parser` are only needed by the flat
+// `@typescript-eslint/parser` and `@typescript-eslint/eslint-plugin` are only needed by the flat
 // ESLint configs below - resolved lazily so that consumers who only need `rules`/`configs`
 // (e.g. oxlint's `jsPlugins` loader, which imports this same module) aren't forced to have
 // ESLint's peer deps installed just to load the plugin.
@@ -27,7 +27,6 @@ Object.defineProperty(configs, "flat", {
   get(): Record<string, Linter.Config> {
     if (!flat) {
       const require = createRequire(import.meta.url);
-      const react = require("eslint-plugin-react");
       // Only `strict` references `@typescript-eslint/*` rule IDs (semi, brace-style,
       // func-call-spacing, plus a handful reset to "off") - ESLint's flat config validates
       // every rule key against a registered plugin regardless of severity, so this has to be
@@ -55,13 +54,13 @@ Object.defineProperty(configs, "flat", {
         },
         recommended: {
           files: FLAT_FILES,
-          plugins: { react, stencil: plugin },
+          plugins: { stencil: plugin },
           rules: recommendedRules,
           languageOptions,
         },
         strict: {
           files: FLAT_FILES,
-          plugins: { react, stencil: plugin, "@typescript-eslint": typescriptEslint },
+          plugins: { stencil: plugin, "@typescript-eslint": typescriptEslint },
           rules: strictRules,
           languageOptions,
         },

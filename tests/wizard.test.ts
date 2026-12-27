@@ -156,12 +156,7 @@ describe("eslint plugin wizard", () => {
     await wizard.init!.run(ctx);
 
     expect(ctx.nypm.addDependency).toHaveBeenCalledWith(
-      [
-        "eslint",
-        "@typescript-eslint/parser",
-        "@typescript-eslint/eslint-plugin",
-        "eslint-plugin-react",
-      ],
+      ["eslint", "@typescript-eslint/parser", "@typescript-eslint/eslint-plugin"],
       { cwd: ROOT, dev: true },
     );
 
