@@ -145,12 +145,7 @@ export const wizard: StencilWizardPlugin = {
 
       const deps =
         runner === "eslint"
-          ? [
-              "eslint",
-              "@typescript-eslint/parser",
-              "@typescript-eslint/eslint-plugin",
-              "eslint-plugin-react",
-            ]
+          ? ["eslint", "@typescript-eslint/parser", "@typescript-eslint/eslint-plugin"]
           : ["oxlint"];
 
       const s = spinner();

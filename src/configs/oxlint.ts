@@ -20,10 +20,8 @@ function normalize(entry: RawRuleEntry): OxlintRuleEntry {
 }
 
 /**
- * Rule set for oxlint's `.oxlintrc.json`, loaded via `jsPlugins`. Unlike the
- * ESLint flat configs, this only carries `stencil/*` rules - oxlint has its
- * own built-in `react` plugin, so `eslint-plugin-react` rules from
- * {@link recommended} are not applicable here. Severities are normalized to
+ * Rule set for oxlint's `.oxlintrc.json`, loaded via `jsPlugins`. It only
+ * carries `stencil/*` rules, since oxlint loads only this plugin. Severities are normalized to
  * oxlint's string form ("off"/"warn"/"error") rather than the numeric form
  * the legacy `.eslintrc` configs use, since oxlint users read them directly
  * out of `.oxlintrc.json`.
