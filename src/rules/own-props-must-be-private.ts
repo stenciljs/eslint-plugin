@@ -1,5 +1,10 @@
 import type { Rule } from "eslint";
-import { hasStencilDecorator, isPrivateESTree, stencilComponentContext } from "../utils";
+import {
+  hasStencilDecorator,
+  isPrivateESTree,
+  makePrivate,
+  stencilComponentContext,
+} from "../utils";
 
 const rule: Rule.RuleModule = {
   meta: {
@@ -27,17 +32,7 @@ const rule: Rule.RuleModule = {
           context.report({
             node: node,
             message: `Own class properties cannot be public`,
-            fix(fixer) {
-              const sourceCode = context.sourceCode;
-              const tokens = sourceCode.getTokens(node);
-              const publicToken = tokens.find((token) => token.value === "public");
-
-              if (publicToken) {
-                return fixer.replaceText(publicToken, "private");
-              } else {
-                return fixer.insertTextBefore(node.key, "private ");
-              }
-            },
+            fix: (fixer) => makePrivate(fixer, node, context.sourceCode),
           });
         }
       },

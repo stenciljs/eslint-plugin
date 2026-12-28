@@ -24,7 +24,7 @@ test("own-methods-must-be-private", () => {
       {
         code: fs.readFileSync(files.wrong, "utf8"),
         filename: files.wrong,
-        errors: 4,
+        errors: 10,
         output: fs.readFileSync(files.output, "utf8"),
       },
     ],

@@ -1,3 +1,4 @@
+import type { Rule } from "eslint";
 import ts from "typescript";
 import { getStaticValue } from "eslint-utils";
 
@@ -27,6 +28,24 @@ export function isPrivateESTree(node: any): boolean {
   }
   // detect private identifier (#)
   return node.key?.type === "PrivateIdentifier";
+}
+
+/**
+ * Makes a class member private. The modifier goes after the decorators but before
+ * any other modifier, as TypeScript requires.
+ */
+export function makePrivate(
+  fixer: Rule.RuleFixer,
+  node: any,
+  sourceCode: Rule.RuleContext["sourceCode"],
+): Rule.Fix {
+  const isPublic = node.accessibility === "public";
+  const options = isPublic ? { filter: (token: any) => token.value === "public" } : 0;
+  const lastDecorator = node.decorators?.at(-1);
+  const token = lastDecorator
+    ? sourceCode.getTokenAfter(lastDecorator, options)!
+    : sourceCode.getFirstToken(node, options)!;
+  return isPublic ? fixer.replaceText(token, "private") : fixer.insertTextBefore(token, "private ");
 }
 
 /**

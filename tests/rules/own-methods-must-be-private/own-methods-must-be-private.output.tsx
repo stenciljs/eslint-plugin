@@ -21,6 +21,31 @@ export class SampleTag {
     return 'ok';
   };
 
+  private async asyncMethod() {
+    return 'ok';
+  }
+
+  private static staticMethod() {
+    return 'ok';
+  }
+
+  private *generatorMethod() {
+    yield 'ok';
+  }
+
+  private ['computedMethod']() {
+    return 'ok';
+  }
+
+  @OwnDecorator()
+  private async decoratedAsyncMethod() {
+    return 'ok';
+  }
+
+  private methodUsingPublic() {
+    return this.public;
+  }
+
   render() {
     return (<div>test</div>);
   }
