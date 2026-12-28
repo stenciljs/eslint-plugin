@@ -15,6 +15,17 @@ export class SampleTag {
   @Prop({ mutable: true }) testMutable?: string;
 
 
+  readonly readonlyProp = 1;
+
+  static staticProp = 1;
+
+  ['computedProp'] = 1;
+
+  @OwnDecorator()
+  readonly decoratedReadonlyProp = 1;
+
+  propUsingPublic = this.public;
+
   render() {
     return (<div>test</div>);
   }
