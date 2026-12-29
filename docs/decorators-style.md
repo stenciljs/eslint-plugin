@@ -1,6 +1,7 @@
 # decorators-style
 
 Ensures that all Stencil decorators are used in a consistent style.
+Custom decorators without parentheses, such as `@BindToInstance`, can appear alongside Stencil decorators. The rule checks the configured Stencil decorators on the same member.
 
 ## Config
 

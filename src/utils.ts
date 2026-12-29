@@ -111,7 +111,7 @@ function parseArgument(node: any): any {
 }
 
 export function decoratorName(dec: any): string {
-  return dec.expression && dec.expression.callee.name;
+  return dec.expression?.callee?.name ?? dec.expression?.name ?? "";
 }
 
 export function isDecoratorNamed(propName: string) {

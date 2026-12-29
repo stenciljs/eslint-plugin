@@ -93,3 +93,35 @@ export class SampleTag {
     ],
   });
 });
+
+test("decorators-style handles bare custom decorators next to Stencil decorators", () => {
+  const filename = path.resolve(import.meta.dirname, "decorators-style.good.tsx");
+  const options = [{ method: "multiline" }];
+  ruleTester.run("decorators-style-bare", rule, {
+    valid: [
+      {
+        code: `
+@Component({ tag: 'sample-tag' })
+export class SampleTag {
+  @BindToInstance
+  async onApply() {}
+}`,
+        options,
+        filename,
+      },
+    ],
+    invalid: [
+      {
+        code: `
+@Component({ tag: 'sample-tag' })
+export class SampleTag {
+  @BindToInstance
+  @Method() async onApply() {}
+}`,
+        options,
+        filename,
+        errors: [{ message: "The @Method decorator can only be applied as multiline." }],
+      },
+    ],
+  });
+});
