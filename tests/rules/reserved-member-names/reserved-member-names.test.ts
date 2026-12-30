@@ -25,6 +25,36 @@ test("reserved-member-names", () => {
         filename: files.wrong,
         errors: 10,
       },
+      {
+        code: `
+          @Component({ tag: 'sample-tag' })
+          export class SampleTag {
+            @Prop() results?: number;
+            @Prop() color?: string;
+            @Prop() autocorrect?: string;
+            @Prop() autosave?: string;
+            @Prop() radiogroup?: string;
+            @Prop() is?: string;
+            @Prop() datatype?: string;
+            @Prop() inlist?: string;
+            @Prop() property?: string;
+            @Prop() resource?: string;
+            @Prop() typeof?: string;
+            @Prop() vocab?: string;
+            @Prop() security?: string;
+            @Prop() unselectable?: boolean;
+            @Prop() writingsuggestions?: string;
+            @Prop() focusgroup?: string;
+            @Prop() focusgroupstart?: boolean;
+            @Prop() containertiming?: string;
+            @Prop() containertimingignore?: boolean;
+            @Prop() headingoffset?: number;
+            @Prop() headingreset?: boolean;
+          }
+        `,
+        filename: files.wrong,
+        errors: 21,
+      },
     ],
   });
 });
