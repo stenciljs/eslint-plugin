@@ -6,6 +6,7 @@ import decoratorsContext from "./decorators-context";
 import decoratorsStyle from "./decorators-style";
 import elementType from "./element-type";
 import hostDataDeprecated from "./host-data-deprecated";
+import implementsComponentInterface from "./implements-component-interface";
 import methodsMustBePublic from "./methods-must-be-public";
 import noUnusedWatch from "./no-unused-watch";
 import ownMethodsMustBePrivate from "./own-methods-must-be-private";
@@ -39,6 +40,7 @@ export default {
   "decorators-style": decoratorsStyle,
   "element-type": elementType,
   "host-data-deprecated": hostDataDeprecated,
+  "implements-component-interface": implementsComponentInterface,
   "methods-must-be-public": methodsMustBePublic,
   "no-unused-watch": noUnusedWatch,
   "own-methods-must-be-private": ownMethodsMustBePrivate,

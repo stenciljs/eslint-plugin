@@ -26,6 +26,7 @@ export default {
     "stencil/dependency-suggestions": 1,
     "stencil/required-jsdoc": 1,
     "stencil/enforce-slot-jsdoc": 1,
+    "stencil/implements-component-interface": 1,
     "react/jsx-no-bind": [
       1,
       {
