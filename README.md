@@ -139,6 +139,10 @@ This rule catches Stencil Element decorator have the correct type.
 
 This rule catches Stencil method hostData.
 
+- [`stencil/implements-component-interface`](./docs/implements-component-interface.md)
+
+This rule enforces that Stencil components implement `ComponentInterface`.
+
 - [`stencil/methods-must-be-public`](./docs/methods-must-be-public.md)
 
 This rule catches Stencil Methods marked as private or protected.
